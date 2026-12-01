@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Исправить баг",
+    "priority": 5,
+    "status": "open",
+    "deadline_days": 2
+  },
+  {
+    "title": "Написать тесты",
+    "priority": 3,
+    "status": "open",
+    "deadline_days": 7
+  },
+  {
+    "title": "Обновить документацию",
+    "priority": 1,
+    "status": "open",
+    "deadline_days": 10
+  },
+  {
+    "title": "Сделать релиз",
+    "priority": 4,
+    "status": "done",
+    "deadline_days": 1
+  },
+  {
+    "title": "Ревью кода",
+    "priority": 2,
+    "status": "open",
+    "deadline_days": 3
+  }
+]
