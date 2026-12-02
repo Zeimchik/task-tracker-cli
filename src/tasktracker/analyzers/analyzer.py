@@ -1,4 +1,3 @@
-"""Класс-анализатор TaskBoard из лабораторной работы №8."""
 from collections.abc import Callable
 from typing import Any
 
@@ -6,7 +5,6 @@ Task = dict[str, Any]
 
 
 class TaskBoard:
-    """Хранит задачи и историю применённых к ним фильтров."""
     def __init__(self, tasks: list[Task]) -> None:
         self._tasks = list(tasks)
         self._history: list[str] = []
@@ -24,10 +22,8 @@ class TaskBoard:
         return f"TaskBoard({len(self._tasks)} задач, первые 3: {preview})"
 
     def history(self) -> list[str]:
-        """Вернуть копию истории операций."""
         return list(self._history)
 
     @property
     def tasks(self) -> list[Task]:
-        """Вернуть текущие задачи."""
         return list(self._tasks)
