@@ -1,4 +1,3 @@
-"""CLI-приложение Task Tracker."""
 from __future__ import annotations
 
 import argparse
@@ -13,20 +12,19 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from tasktracker import __version__  # noqa: E402
-from tasktracker.analyzers import TaskBoard  # noqa: E402
-from tasktracker.decorators import log_calls  # noqa: E402
-from tasktracker.factories import (  # noqa: E402
+from tasktracker import __version__  
+from tasktracker.analyzers import TaskBoard  
+from tasktracker.decorators import log_calls 
+from tasktracker.factories import (  
     create_deadline_filter, create_priority_filter, create_status_filter,
 )
-from tasktracker.pipeline import TaskPipeline  # noqa: E402
+from tasktracker.pipeline import TaskPipeline  
 
 Task = dict[str, Any]
 LOG_PATH = ROOT / "data" / "app.log"
 
 
 def write_log(level: str, message: str) -> None:
-    """Добавить запись в журнал с временной меткой."""
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with LOG_PATH.open("a", encoding="utf-8") as log_file:
@@ -34,7 +32,6 @@ def write_log(level: str, message: str) -> None:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    """Разобрать аргументы командной строки."""
     parser = argparse.ArgumentParser(description="Фильтрация и анализ задач из JSON-файла.")
     parser.add_argument("-i", "--input", required=True, help="Путь к входному JSON-файлу")
     parser.add_argument("-o", "--output", default="data/output.json", help="Путь к выходному JSON-файлу")
@@ -58,7 +55,6 @@ def build_filters(args: argparse.Namespace) -> list[Any]:
 
 
 def load_data(path: Path) -> list[Task]:
-    """Загрузить JSON-массив задач; пустой файл трактовать как пустой список."""
     if not path.exists():
         raise FileNotFoundError(f"Входной файл не найден: {path}")
     if not path.is_file():
@@ -78,13 +74,11 @@ def load_data(path: Path) -> list[Task]:
 
 
 def save_data(path: Path, data: list[Task]) -> None:
-    """Создать родительские папки и сохранить список задач в JSON."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
 
 
 def mode_process(data: list[Task], args: argparse.Namespace) -> list[Task]:
-    """Применить фильтры через класс-конвейер."""
     filters = build_filters(args)
     if not filters:
         print("[WARNING] Фильтры не заданы — возвращаю исходные данные.")
@@ -96,7 +90,6 @@ def mode_process(data: list[Task], args: argparse.Namespace) -> list[Task]:
 
 
 def mode_analyze(data: list[Task], args: argparse.Namespace) -> list[Task]:
-    """Применить фильтры через TaskBoard и показать историю операций."""
     board = TaskBoard(data)
     filters = build_filters(args)
     if not filters:
@@ -112,7 +105,6 @@ def mode_analyze(data: list[Task], args: argparse.Namespace) -> list[Task]:
 
 
 def mode_stats(data: list[Task]) -> list[Task]:
-    """Вывести предметную статистику по задачам."""
     statuses = Counter(str(task.get("status", "не указан")) for task in data)
     priorities = [task.get("priority") for task in data if isinstance(task.get("priority"), (int, float))]
     urgent = sum(1 for task in data if task.get("deadline_days", task.get("days_left", 0)) <= 7)
@@ -124,7 +116,6 @@ def mode_stats(data: list[Task]) -> list[Task]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Точка входа; возвращает код завершения по требованиям задания."""
     args = parse_args(argv)
     write_log("INFO", f"Запуск task-tracker-cli версии {__version__}")
     write_log("INFO", f"Аргументы: {vars(args)}")
