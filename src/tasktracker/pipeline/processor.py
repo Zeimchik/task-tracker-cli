@@ -1,4 +1,3 @@
-"""Класс-конвейер TaskPipeline из лабораторной работы №8."""
 from collections.abc import Callable, Iterator
 from typing import Any
 
@@ -7,7 +6,6 @@ TaskFilter = Callable[[list[Task]], list[Task]]
 
 
 class TaskPipeline:
-    """Последовательно применяет фильтры к списку задач."""
     def __init__(self, filters: list[TaskFilter]) -> None:
         self._filters = list(filters)
 
